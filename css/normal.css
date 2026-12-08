@@ -489,3 +489,27 @@ footer {
 @media (prefers-reduced-motion: reduce) {
     .leaves { display: none; }
 }
+.skiplink {
+position: absolute;
+left: -999px;
+}
+.skiplink:focus {
+left: 10px;
+top:10px;
+z-index:9999;
+background: var(--button);
+color:white;
+padding:12px;
+}
+
+nav a:focus-visible {
+outline: 3px solid var(--accent);
+outline-offset: 4px;
+border-radius: 4px;
+}
+
+.contact-section :input:focus-visible,
+.contact-section textarea:focus-visible {
+outline: 3px solid var(--accent);
+outline-offset: 4px;
+}

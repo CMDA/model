@@ -185,3 +185,30 @@ Een grid geeft je vrijheid om zelf te bepalen waar je afbeeldingen, tekst en and
 
 Welk principe neem je mee in een laatste iteratie van je eigen Garden?
 Ik zou het principe herhaling meenemen. Ik wil bepaalde kleuren, vormen en stijlen vaker laten terugkomen in mijn Garden. Hierdoor krijgt mijn ontwerp meer eenheid en ziet alles er beter bij elkaar passend uit.
+
+Woensag garden afmaken 
+
+
+Vrijdag feedback: Je hebt je website mooi opgezet met een map. Deze kan nog beter responsive worden gemaakt. Maak de light en dark mode, en geef aandacht aan de precieze vormgeving van je website: zoals: typografie, hiërarchie, lay-out. Dat elementen in een grid passen en niet helemaal op de rand van je scherm tonen, bijvoorbeeld.
+
+Laat nog even goed naar je code kijken, door Vasislis, heb je alles netjes semantisch gecodeerd met de juiste html zoals aangeboden in de les. Het gevaar voor jou is dat je teveel code gebruikt die je niet zelf hebt getikt.
+
+Maaandag 30-11 sprint 2
+![alt text](<huiswerk screenshots/huiswerk sprint 2 3.jpg>)
+Wij moesten 3 websites zijn cookies bestuderen en vragen beantwoorden.
+Woensdag 2-12-2026 
+![alt text](<huiswerk screenshots/huiswerk sprint 2 2.jpg>)
+Wij hebben de wireflow oefeningen gedaan
+![alt text](<huiswerk screenshots/huiswerk sprint 2 1.jpg>)
+Later hebben wij ook de screenreader oefeningen gedaan 
+Dondeerdag 3-12-2026
+Ik heb verder gewerkt aan het responsive maken van mijn website, zo had ik in de les aan vasalis gevraagd voor feedback
+hij tekende een idee voor mij voor de map die heb ik aangehouden, aangepast door te coderen. Ik heb ook rekening gehouden
+met de schermformaten omdat ik tijdens het testen met Barbara zag dat bij verschillende formaten mijn map gedeeltelijk 
+afbrak. Ik heb ook mijn read.me bijgewerkt.
+
+Vrijdag 
+
+maandag 7/12 
+Wij hebben de bi weekly geek 2 gedaan met de groepje. 
+De feedback van Norwin was dat het vooral mooi was en wij hebben het ook getest met de screenreader. Darruit bleek dat hij van de map naar de formulier springt voor de rest gaat alles goed. Ook heeft hij met zijn apple laptop het engels kunnen laten voorlezen aan de screenreader. Verder hebben we de WCAG checklist gekregen die hebben wij ingevuld.
