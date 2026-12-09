@@ -212,3 +212,6 @@ Vrijdag
 maandag 7/12 
 Wij hebben de bi weekly geek 2 gedaan met de groepje. 
 De feedback van Norwin was dat het vooral mooi was en wij hebben het ook getest met de screenreader. Darruit bleek dat hij van de map naar de formulier springt voor de rest gaat alles goed. Ook heeft hij met zijn apple laptop het engels kunnen laten voorlezen aan de screenreader. Verder hebben we de WCAG checklist gekregen die hebben wij ingevuld.
+
+dinsdag: 
+Ik heb de skiplink proberen te maken en mijn kleurenpalet volgens de WCAG lijnen voldoende te krijgen. Ik heb de website voor de screenreader proberen aan te passen.

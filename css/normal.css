@@ -7,7 +7,7 @@ html {
     --section: #E4DFC9;
     --color: #393F30;
     --heading: #526044;
-    --accent: #A17A3D;
+    --accent: #72501F;
     --button: #8A9362;
     --map: #C9CEAC;
     --border: #9B9875;
@@ -257,10 +257,10 @@ nav a:hover {
 
 /* Informatie van de vensters */
 .info {
-    position: absolute;
-    top: calc(100% + 10px);
-    left: 0;
-    width: 210px;
+    position: fixed;
+    /* top: calc(100% + 10px); */
+    /* left: 150px; */
+    width: 400px;
     padding: 15px;
     box-sizing: border-box;
     background: var(--section);
@@ -273,14 +273,48 @@ nav a:hover {
     box-shadow: 0 5px 20px #0008;
 }
 
-.game1 .info, .game2 .info {
-    top: auto;
-    bottom: calc(100% + 10px);
+.game1 summary {
+    anchor-name:--game1-anchor;
 }
 
-.game4 .info {
+.game1 div {
+    position-anchor:--game1-anchor;
+    position-area: bottom span-left;
+}
+
+.game2 summary{
+    anchor-name: --game2-anchor;
+}
+
+.game2 div{
+    position-anchor: --game2-anchor;
+    position-area: bottom span-right;
+}
+
+.game3 summary {
+anchor-name: --game3-anchor;
+}
+
+.game3 div{
+position-anchor:--game3-anchor;
+position-area: bottom span-left;
+}
+
+.game4 summary {
+anchor-name:  --game4-anchor;
+}
+
+.game4 div{
+position-anchor:--game4-anchor;
+position-area: bottom span-right;
+}
+.game1 .game3 .info {
+    right: auto;
+    left: unset;
+}
+
+.game2 .game4 {
     left: auto;
-    right: 0;
 }
 
 .map-text {
@@ -475,10 +509,7 @@ footer {
         height: 11px;
     }
 
-    .game2 .info {
-        left: auto;
-        right: 0;
-    }
+   
 
     .info { width: 185px; padding: 10px; font-size: 12px; }
     .map-text { font-size: 10px; letter-spacing: 1px; }
@@ -508,8 +539,9 @@ outline-offset: 4px;
 border-radius: 4px;
 }
 
-.contact-section :input:focus-visible,
+.contact-section input:focus-visible,
 .contact-section textarea:focus-visible {
 outline: 3px solid var(--accent);
 outline-offset: 4px;
 }
+
