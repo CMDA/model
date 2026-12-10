@@ -222,3 +222,5 @@ Ik heb hulp met de docent Sanne en de hulpstudenten de map zijn placeholders goe
 
 Donderdag :
 Ik heb commentaar toegevoegd aan mijn code.
+Ik heb de skiplink toegevoegd die alleen zichtbaar is als je je verteller aanzet 
+![alt text](<huiswerk screenshots/skiplink.png>)
