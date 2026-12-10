@@ -215,3 +215,10 @@ De feedback van Norwin was dat het vooral mooi was en wij hebben het ook getest 
 
 dinsdag: 
 Ik heb de skiplink proberen te maken en mijn kleurenpalet volgens de WCAG lijnen voldoende te krijgen. Ik heb de website voor de screenreader proberen aan te passen.
+
+Woensdag 9-12-2026
+Ik heb hulp met de docent Sanne en de hulpstudenten de map zijn placeholders goedgezet. Ik heb de inhoud toegevoegd en de posionering goed gezet door anchors en positionering toe te voegen samen met de afbeeldingen die ik zelf heb genomen.
+
+
+Donderdag :
+Ik heb commentaar toegevoegd aan mijn code.
