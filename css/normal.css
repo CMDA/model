@@ -1,61 +1,655 @@
-/**************************
-* MARK: Fonts
-**************************/
-
 @font-face {
-  font-family: "Comic Relief";
-  src: url(../fonts/ComicRelief-Regular.woff2);
-  font-weight: 400;
-  font-style: normal;
+    font-family: "Playfair Display";
+    src: url("../fonts/PlayfairDisplay-VariableFont_wght.ttf") format("truetype");
+font-weight: 400 900;
+font-style: normal;
 }
 
-/**************************
-* MARK: Custom properties
-**************************/
 
+
+
+/* Licht modus*/
 html {
-  color-scheme: light dark;
+    color-scheme: light;
+    --background: #F3EBDD;
+    --header: #DEDCC6;
+    --section: #E4DFC9;
+    --color: #393F30;
+    --heading: #526044;
+    --accent: #72501F;
+    --button: #8A9362;
+    --map: #C9CEAC;
+    --border: #9B9875;
+    --leaves: #A17A3D;
 }
-
-/**************************
-* MARK: Algemene Styling
-**************************/
-
-*,
-*::after,
-*::before {
-  box-sizing: border-box;
-}
-
-img {
-  max-width: 100%;
-}
-
+/*Algemene instellingen van de website 
+De standaardmarge wordt verwijderd 
+De achtergrond en tekstkleur wordt veranderd met vairabelen
+Line height bepaald de regelafstand*/
 body {
-  font-family: "Comic Relief", system-ui;
+    margin: 0;
+    background: var(--background);
+    color: var(--color);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
 }
 
-/**************************
-* MARK: Header
-**************************/
+/* Dark modus, met prefer-color-scheme wordt gekeken of de bezoeker
+op het apparaat donkere modus heeft ingesteld, de kleuren veranderen
+automatisch naar het donkere thema */
+@media (prefers-color-scheme: dark) {
+    html:not(:has(input[value="light-theme"]:checked)):not(:has(input[value="dark-theme"]:checked)) {
+        color-scheme: dark;
+        --background: #10121d;
+        --header: #0c0e17;
+        --section: #191c2b;
+        --color: #f4f0e7;
+        --heading: #fff0c5;
+        --accent: #e9c66f;
+        --button: #e9c66f;
+        --map: #252b42;
+        --border: #51452c;
+        --leaves: #c58b35;
+    }
+}
+/* Handmatig donkere thema
+met has() wordt gecontroleeerd of de bezoeker
+de optie voor het donkere thema heeft geselecteerd.
+Daarna worden de donkere variabelen toegepast*/
+html:has(input[value="dark-theme"]:checked) {
+    color-scheme: dark;
+    --background: #10121d;
+    --header: #0c0e17;
+    --section: #191c2b;
+    --color: #f4f0e7;
+    --heading: #fff0c5;
+    --accent: #e9c66f;
+    --button: #e9c66f;
+    --map: #252b42;
+    --border: #51452c;
+    --leaves: #c58b35;
+}
+/* handmatig licht thema */
+html:has(input[value="light-theme"]:checked) {
+    color-scheme: light;
+}
 
+/* De header met de navigatie 
+flexbox verdeelt de titel en de navigatie over de beschikbare ruimte.
+Align items zorgt ervoor dat de onderdelen verticaal uitgelijnd worden.
+De padding geeft ruimte rondom de inhoud*/
 header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: var(--header);
+    border-bottom: 1px solid var(--border);
+}
+/* De knoppen krijgen een eigen kleur en lettertype */
+header h2, section h2 {
+    color: var(--heading);
+    font-family: 'Playfair Display', serif;
 }
 
-/**************************
-* MARK: Footer
-**************************/
+/* De navigatielinks krijgen een tekstkleur en geen onderstreping */
+nav a {
+    color: var(--color);
+    text-decoration: none;
+    margin-left: 18px;
+}
+/* De link verandert van kleur wanneer je er met de muis overheen gaat */
+nav a:hover {
+    color: var(--accent);
+}
 
+/* Hero 
+De introductiesectie wordt gecentreerd.
+Padding zorgt voor ruimte rondom tekst.
+Linear-gradient maakt een kleurverloop in de achtergrond.*/
+.hero {
+    text-align: center;
+    padding: 120px 20px;
+    background: linear-gradient(var(--background), var(--section));
+}
+/* de Hoofdtitel krijgt een grotere lettertype en een serif-lettertype */
+.hero h1 {
+    color: var(--heading);
+    font: 45px 'Playfair Display', serif;
+}
+/* De link wordt vormgegeven als een knop.
+Inline-block maakt het mogelijk om padding toe te voegen.
+Border-radius zorgt voor afgeronde hoeken. */
+.button {
+    display: inline-block;
+    padding: 12px 20px;
+    background: var(--button);
+    color: var(--background);
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+/* Impact en kaarten
+Css grid wordt gebruikt om de onderdelen onder elkaar te plaatsen.
+Justify-items centreert de inhoud horizontaal.*/
+#impact, #concept {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+}
+/* De impactsectie krijgt de achtergrondkleur van de website */
+#impact { background: var(--background); }
+/* De inhoud wordt met een grid ingedeeld.
+Gap bepaalt de ruimte tussen de onderdelen.
+Max-width voorkomt dat de inhoud te breed wordt
+Margin auto centreert de inhoud */
+.section-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    width: 100%;
+    max-width: 68rem;
+    margin: 0 auto;
+}
+/* De standaardmarges van de knoppen en paragrafen worden verwijderd. */
+.section-content h2, .section-content > p,
+#concept h2, #concept p {
+    margin: 0;
+}
+/* Bepaalt de regelafstand van de introductietekst. */
+.intro { line-height: 1.7; }
+/* De kaarten worden in drie kolommen verdeeld.
+Gap bepaalt de ruitmes tussen de kaarten.
+Mimax voorkomt dat de kolommen te smal worden. */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    width: 100%;
+    margin-top: 1rem;
+}
+/* Vormgeving van de individuele kaarten.
+Grid plaatst de inhoud onder elkaar.
+Padding zorgt voor ruimte binnen de kaarten.
+Border radius maak de hoeken afgerond.
+box shadow geeft een lichte schaduw.*/
+.card {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: .75rem;
+    min-width: 0;
+    padding: 1.5rem;
+    background: var(--section);
+    color: var(--color);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #00000012;
+}
+/* De titels van de kaarten en informatievensters krijgen een eigen kleur. */
+.card h3, .info h3 {
+    margin: 0;
+    color: var(--heading);
+}
+/* De paragrafen in de kaarten krijgen geen standaard marge */
+.card p {
+    margin: 0;
+    line-height: 1.8;
+}
+
+/* De hele idee/concept
+De conceptsectie krijgt een maximale breedte en wordt gecentreerd.
+De padding zorgt voor ruimte rondom de inhoud. */
+#concept {
+    max-width: 27rem;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    background: var(--section);
+    color: var(--color);
+}
+/* De inhoud van de conceptsectie krijgt extra ruimte.
+Overflow hidden zorgt ervoor dat inhoud buiten de afgeronde hoeken verborgen blijft. */
+#concept .section-content {
+    gap: 1.25rem;
+    background: var(--section);
+    border-radius: 20px;
+    overflow: hidden;
+}
+/* Bepaalt de regelafstand van de tekst in de conceptsectie. */
+#concept p { line-height: 1.8; }
+
+/* Gamekaart verticaal maken 
+De kaart krijgt een vaste hoogte en een maximale breedte.
+Position relative zorgt ervoor dat de gamepunten zich ten 
+opzicht van de kaart kunnen positioneren.
+De achtergrond bestaat uit meerdere kleurverlopen*/
+.map {
+    position: relative;
+    width: 90%;
+    max-width: 520px;
+    height: 900px;
+    margin: 30px auto 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: visible;
+    background:
+        radial-gradient(circle at 15% 75%, #9871d144, transparent 30%),
+        radial-gradient(circle at 80% 20%, #c9c66f22, transparent 30%),
+        linear-gradient(135deg, var(--map), var(--background));
+}
+
+/* De route 
+De route wordt met absoluut positie op de kaart geplaatst
+Rotate draait de route schuin
+Box-shadow geeft geeft de route een gloed.*/
+.route {
+    position: absolute;
+    width: 5px;
+    height: 78%;
+    top: 10%;
+    left: 50%;
+    background: var(--accent);
+    border-radius: 10px;
+    transform: rotate(25deg);
+    box-shadow: 0 0 15px var(--accent);
+}
+
+/* Met left en top bepaal ik de positie van ieder gamepunt.
+Z-index zorgt ervoor dat de game punten boven de route staan.*/
+.game {
+    position: absolute;
+    z-index: 2;
+}
+
+.game1 { left: 7%; top: 82%; }
+.game2 { left: 48%; top: 60%; }
+.game3 { left: 7%; top: 38%; }
+.game4 { left: 48%; top: 16%; }
+.game4 summary { flex-direction: row-reverse; }
+
+/* Knoppen van de kaart
+Flexbox plaatst het ronde punt en de tekst naast elkaar.
+De knoppen krijgen een achtergrond, rand en afgeronde hoeken.
+White-space voorkomt dat de tekst op een nieuwe regel komt. */
+.game summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: max-content;
+    padding: 9px 14px;
+    color: var(--heading);
+    background: var(--section);
+    border: 1px solid var(--accent);
+    border-radius: 25px;
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+}
+/* De gameknop krijgt een andere kleur en schaduw bij de hover of wanneer het informatievenster geopend is */
+.game summary:hover, .game[open] summary {
+    color: var(--accent);
+    box-shadow: 0 0 12px #9b987566;
+}
+/* Maakt een ronde punt voor iedere game knop */
+.game summary::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--background);
+    flex-shrink: 0;
+}
+/* Het ronde punt verandert van achtergrondkleur bij hover of wanneer het bijbehorende informatievenster is geopend */
+.game summary:hover::before,
+.game[open] summary::before {
+    background: var(--accent);
+}
+
+/* Informatie van de vensters 
+De informatievensters tonen extra informatie over de games.
+Fixed zorgt voor een vaste positionering op het scherm.
+Z-index plaatst de vensters boven andere onderdelen.
+Box-sizing zorgt ervoor dat padding binnen de ingestelde breedte valt.*/
+.info {
+    position: fixed;
+    /* top: calc(100% + 10px); */
+    /* left: 150px; */
+    width: 400px;
+    padding: 15px;
+    box-sizing: border-box;
+    background: var(--section);
+    color: var(--color);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    z-index: 5;
+    text-align: left;
+    white-space: normal;
+    box-shadow: 0 5px 20px #0008;
+}
+/* De eerste gameknop krijgt een eigen anchor-name.
+Hiermee kan het informatievenster aan deze knop gekoppeld worden. */
+.game1 summary {
+    anchor-name:--game1-anchor;
+}
+
+.game1 div {
+    position-anchor:--game1-anchor;
+    position-area: bottom span-left;
+}
+/* De tweede gameknop krijgt een eigen anchor-name.
+Het informatievenster wordt rechts onder de knop geplaatst. */
+.game2 summary{
+    anchor-name: --game2-anchor;
+}
+
+.game2 div{
+    position-anchor: --game2-anchor;
+    position-area: bottom span-right;
+}
+/* de derde gameknop krijgt een eigen anchor-name.
+Het informatievenster wordt links onder de knop geplaatst. */
+.game3 summary {
+anchor-name: --game3-anchor;
+}
+
+.game3 div{
+position-anchor:--game3-anchor;
+position-area: bottom span-left;
+}
+/* de vierde gameknop krijgt een eigen anchor-name.
+Het informatievenster wordt rechts onder de knop geplaatst*/
+.game4 summary {
+anchor-name:  --game4-anchor;
+}
+
+.game4 div{
+position-anchor:--game4-anchor;
+position-area: bottom span-right;
+}
+/* past de horizontale positionering van de informatievensters aan */
+.game1 .game3 .info {
+    right: auto;
+    left: unset;
+}
+/* De linkerpositie wordt automatisch bepaald voor game 2 en game 4 */
+.game2 .game4 {
+    left: auto;
+}
+/* Tekst onderaan de gamekaart
+Position absolute plaatst de tekst binnen de kaart.
+Bottom en left bepalen de afstand tot de onder-en linkerkant. */
+.map-text {
+    position: absolute;
+    bottom: 12px;
+    left: 15px;
+    color: var(--heading);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* Knoppen van de thema
+Flexbox zet de themeopties naast elkaar
+Gap bepaalt de ruimte tussen de opties */
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+/* Vormgeving van de labels van de themawisselaar.
+Padding geeft ruimte binnen de knoppen.
+Border-radius maakt de knoppen rond.
+Curser pointer laat zien dat de labels klikbaar zijn. */
+.theme-toggle label {
+    padding: 8px 12px;
+    color: var(--color);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: .3s;
+}
+/* De achtergrond-en tekstkleur veranderen wanneer je over een optie gaat. */
+.theme-toggle label:hover {
+    background: var(--accent);
+    color: var(--background);
+}
+/* Accent-color bepaalt de kleur van de invoervelden van de themawisselaar . */
+.theme-toggle input {
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+/* De kleuren van bepaalde bladeren veranderen wanneer de lichte modus actief is. */
+html:has(input[value="light-theme"]:checked) .leaves span:nth-child(2),
+html:has(input[value="light-theme"]:checked) .leaves span:nth-child(6) {
+    background: #78845A;
+}
+/* Het vierde blad krijgt een andere kleur in de lichte modus. */
+html:has(input[value="light-theme"]:checked) .leaves span:nth-child(4) {
+    background: #C49A5A;
+}
+
+/* Contactformulier
+Css-grid wordt gebruikt om de onderdelen onder elkaar te plaatsen
+Max-width beperkt het breedte van de formulier
+Margin auto centreert het formulier */
+.contact-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    max-width: 650px;
+    margin: 60px auto;
+    padding: 35px;
+    background: var(--section);
+    color: var(--color);
+    border-radius: 16px;
+}
+/* De titel en introductietekst worden gecentreerd */
+.contact-section h2, .contact-section p {
+    text-align: center;
+}
+/* Bepaalt de regelafstand van de tekst in het formulier */
+.contact-section p { line-height: 1.6; }
+/* De labels worden als blok weergegeven en krijgen ruimte rondom */
+.contact-section label {
+    display: block;
+    margin: 18px 0 8px;
+}
+/* Vormgeving van de invoervelden en het tekstvak.
+Box-sizing zorgt ervoor dat padding binnen de breedte valt.
+Font inherit gebruikt hetzelfde lettertype als de rest van de website */
+
+.contact-section input, .contact-section textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-sizing: border-box;
+    font: inherit;
+}
+/* de bezoeker kan de hoogte van de tekstvlak verticaal aanpassen */
+.contact-section textarea { resize: vertical; }
+/* Vormgeving van de zendknop.
+De knop neemt de volledige breedte in beslag.
+Cursor pointer geeft aan dat de knop klikbaar is */
+.contact-section button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    background: var(--button);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+/* De knop wordt iets transparanter waneer je eroverheen gaat. */
+.contact-section button:hover { opacity: .85; }
+
+/* Vallende blaadjes
+De bladeren worden over het hele scherm geplaatst
+Position fixed zorgt ervoor dat ze op hun plek blijven ten opzichte van het scherm.
+Pointer-events none zorgt dat ze geen knoppen of links blokkeren.
+Z-index plaatst de bladeren boven de andere onderdelen.*/
+.leaves {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 100;
+}
+/* vormgeving en animatie van de individuele bladeren.
+De bladeren krijgen verschillende posities, groottes en snelheden.
+Animation zorgt ervoor dat de bladeren naar beneden bewegen. */
+.leaves span {
+    position: absolute;
+    top: -40px;
+    left: var(--left);
+    width: 16px;
+    height: 22px;
+    background: var(--leaves);
+    border-radius: 2px 100% 2px 100%;
+    opacity: .8;
+    transform: rotate(45deg);
+    animation: falling var(--speed) linear infinite;
+    animation-delay: var(--delay);
+}
+/* Elke blad krijgt een eigen horizontale positie, animatiesnelheid en vertraging */
+.leaves span:nth-child(1) { --left: 5%; --speed: 10s; --delay: 0s; }
+.leaves span:nth-child(2) { --left: 10%; --speed: 13s; --delay: 3s; background: #9871d1; }
+.leaves span:nth-child(3) { --left: 32%; --speed: 11s; --delay: 1s; }
+.leaves span:nth-child(4) { --left: 48%; --speed: 15s; --delay: 5s; background: #e9c66f; }
+.leaves span:nth-child(5) { --left: 65%; --speed: 12s; --delay: 2s; }
+.leaves span:nth-child(6) { --left: 78%; --speed: 14s; --delay: 4s; background: #9871d1; }
+.leaves span:nth-child(7) { --left: 90%; --speed: 9s; --delay: 6s; }
+.leaves span:nth-child(8) { --left: 55%; --speed: 16s; --delay: 7s; }
+/* Animatie van de vallende bladeren.
+De bladeren bewegen naar beneden en draaien tijdens het vallen.
+TranslateX zorgt voor een horizontale beweging */
+@keyframes falling {
+    0% { top: -40px; transform: translateX(0) rotate(0deg); }
+    50% { transform: translateX(70px) rotate(180deg); }
+    100% { top: 105vh; transform: translateX(-40px) rotate(360deg); }
+}
+
+/* Footer
+De footer vormt de onderkant van de website
+Padding zorgt voor ruimte rondom de tekst
+Text-align centreert de inhoud*/
 footer {
+    padding: 25px;
+    background: var(--header);
+    color: var(--heading);
+    text-align: center;
 }
 
-/**************************
-* MARK: Main
-**************************/
+/* Voor tablet-modus
+Deze media query wordt toegepast bij schermen tot 900 pixels breed.
+ De kaarten worden verdeeld over twee kolommen*/
+@media (max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /*De header wordt onder elkaar geplaatst
+    Gap plaatst de ruimte tussen de onderdelen */
 
-main {
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+/* De navigatielinks krijgen aangepaste marges */
+    nav a {
+        margin: 5px;
+    }
 }
 
-/**************************
-* MARK: Section ...
-**************************/
+/* Mobiel
+Deze media query past de website aan voor de schermen tot 700pixels
+De header en navigatie worden onder elkaar geplaatst*/
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+/* De navigatielinks krijgen een kleiner letterype en aangepaste marges */
+    nav a { margin: 5px; font-size: 14px; }
+    /* de herosectie krijgt minder ruimte rondom de inhoud */
+    .hero { padding: 80px 15px; }
+    /* De hoofdtitel wordt kleiner zodat deze beter op mobiel past */
+    .hero h1 { font-size: 30px; }
+    /* Alle secties krijgen aangepaste ruimte aan de zijkanten */
+    section { padding: 45px 5%; }
+}
+
+/* Extra aanpassingen voor kleine mobiele schermen 
+Bij schermen tot 600 pixels worden de kaarten onder elkaar geplaatst.
+De gamekaart krijgt een aangepaste breedte en hoogte */
+@media (max-width: 600px) {
+    .cards { grid-template-columns: 1fr; }
+    .map { width: 95%; height: 850px; }
+/* De gamepunten krijgen aangepaste posities op kleine schermen */
+    .game1 { left: 4%; top: 82%; }
+    .game2 { left: 42%; top: 60%; }
+    .game3 { left: 4%; top: 38%; }
+    .game4 { left: 42%; top: 16%; }
+/* De game knoppen worden kleiner gemaakt zodat ze op mobiel passen */
+    .game summary {
+        font-size: 11px;
+        padding: 7px 9px;
+        gap: 6px;
+    }
+/* De ronde punten op de gameknoppen worden kleiner gemaakt */
+    .game summary::before {
+        width: 11px;
+        height: 11px;
+    }
+
+   /* De informatievensters worden sneller en krijgen kleiner tekst */
+    .info { width: 185px; padding: 10px; font-size: 12px; }
+    /* De tekst onderaan de kaart wordt kleiner gemaakt */
+    .map-text { font-size: 10px; letter-spacing: 1px; }
+}
+
+
+/* Minder animatie 
+Prefers-reduced-motion controleert of de bezoeker minder beweging heeft ingesteld.
+De vallende bladeren worden dan verborgen. */
+@media (prefers-reduced-motion: reduce) {
+    .leaves { display: none; }
+}
+/* skiplink 
+De skiplink staat buiten beeld wanneer deze niet geselecteerd is.
+Hierdoor blijft de pagina overzichtelijk */
+.skiplink {
+position: absolute;
+left: -999px;
+}
+/* De skiplink wordt zichtbaar wanneer iemand deze met de toetsenbord selecteert.
+Z-index zorgt ervoor dat de link boven andere onderdelen verschijnt. */
+.skiplink:focus {
+left: 10px;
+top:10px;
+z-index:9999;
+background: var(--button);
+color:white;
+padding:12px;
+}
+/* Toegankelijkheid navigatie 
+Focus-visible geeft een zichtbare rand wanneer een bezoeker met het toetsenbord door de navigatielinks gaat.
+Outline offset zorgt voor ruimte tussen de link en de rand */
+nav a:focus-visible {
+outline: 3px solid var(--accent);
+outline-offset: 4px;
+border-radius: 4px;
+}
+/* Toegankelijkheid contactformulier 
+De focusrand maakt zichtbaar welke invoerveld of tekstvak geselecteerd is.*/
+.contact-section input:focus-visible,
+.contact-section textarea:focus-visible {
+outline: 3px solid var(--accent);
+outline-offset: 4px;
+}
+
+/* Songtekst vormgeven met grid */
